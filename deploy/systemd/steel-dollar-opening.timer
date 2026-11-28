@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for the dollar opening event independently of a fixed hour
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=5min
+AccuracySec=1s
+Unit=steel-dollar-opening.service
+
+[Install]
+WantedBy=timers.target

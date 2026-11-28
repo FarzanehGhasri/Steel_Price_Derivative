@@ -1,0 +1,20 @@
+[Unit]
+Description=Capture the provider-declared daily dollar opening when available
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=sppdb
+WorkingDirectory=/home/sppdb/steel-price-project
+ExecStart=/home/sppdb/steel-price-project/.venv/bin/python -m steel_prices opening
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+TimeoutStartSec=5min
+MemoryMax=256M
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only

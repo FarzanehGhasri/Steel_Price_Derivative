@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily history backfill at 11 AM Tehran time; not the dollar opening trigger
+
+[Timer]
+OnCalendar=*-*-* 11:00:00 Asia/Tehran
+AccuracySec=1s
+Persistent=true
+Unit=steel-price-collector.service
+
+[Install]
+WantedBy=timers.target

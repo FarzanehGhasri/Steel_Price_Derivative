@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+
+# Local credentials and generated model artifacts
+usernamePasswordSteelProject_lvvf.txt
+mlruns/
+artifacts/
+dist/
